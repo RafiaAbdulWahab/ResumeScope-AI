@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-sans: 'Space Grotesk';
+  --font-display: 'Instrument Serif';
+  --font-mono: 'JetBrains Mono';
+}
+
+html,
+body {
+  background: #07080c;
+  color: #eae4d8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+::selection {
+  background: rgba(231, 184, 121, 0.35);
+  color: #fff;
+}
+
+/* Subtle film grain over the whole cinematic stage */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+}
+
+.spotlight {
+  background: radial-gradient(
+    ellipse 46% 54% at 62% 42%,
+    rgba(231, 184, 121, 0.16) 0%,
+    rgba(231, 184, 121, 0.06) 38%,
+    rgba(7, 8, 12, 0) 74%
+  );
+}
+
+.vignette {
+  background: radial-gradient(
+    ellipse 78% 78% at 50% 48%,
+    rgba(7, 8, 12, 0) 40%,
+    rgba(3, 4, 7, 0.88) 100%
+  );
+}
+
+/* Very subtle radial vignette for the full-viewport frame stage.
+   Keeps text readable without dulling the glowing glass slab. */
+.vignette-subtle {
+  background: radial-gradient(
+    ellipse 120% 120% at 50% 45%,
+    rgba(3, 4, 7, 0) 45%,
+    rgba(2, 3, 6, 0.55) 100%
+  );
+}
+
+.scan-line {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(126, 227, 224, 0.15) 42%,
+    rgba(126, 227, 224, 0.95) 50%,
+    rgba(126, 227, 224, 0.18) 58%,
+    transparent 100%
+  );
+  box-shadow: 0 0 28px 4px rgba(126, 227, 224, 0.45);
+}
+
+.panel {
+  background: linear-gradient(145deg, rgba(22, 26, 36, 0.86), rgba(11, 13, 19, 0.92));
+  border: 1px solid rgba(234, 228, 216, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.hairline {
+  border-color: rgba(234, 228, 216, 0.1);
+}
+
+/* Scene copy entrance: crossfade + slide in when a scene becomes active */
+.scene-copy {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.scene-copy.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07080c;
+}
+::-webkit-scrollbar-thumb {
+  background: #252a36;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4254;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

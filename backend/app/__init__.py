@@ -1,0 +1,1 @@
+"""ResumeScope AI backend package."""

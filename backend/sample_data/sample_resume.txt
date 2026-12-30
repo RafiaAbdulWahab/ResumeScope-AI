@@ -1,0 +1,34 @@
+Maya Chen
+Senior Data Engineer | Seattle, WA
+maya.chen@example.com | (206) 555-0142 | linkedin.com/in/mayachen
+
+PROFESSIONAL SUMMARY
+Data engineer with 6 years of experience building reliable data pipelines and analytics platforms. Skilled in Python, SQL, and cloud infrastructure, with a track record of improving data quality and reducing batch processing time for cross-functional teams.
+
+EXPERIENCE
+Senior Data Engineer | Northwind Analytics | Jun 2021 - Present
+- Worked on Python and SQL ETL pipelines that ingest 12,000 events per day from REST APIs into PostgreSQL.
+- Responsible for monitoring Apache Airflow DAGs and improving pipeline reliability to 99.4% uptime.
+- Built FastAPI services for internal data access used by 40 analysts across finance and operations.
+- Migrated reporting workloads to AWS S3 and Docker containers, reducing monthly infrastructure cost by 28%.
+- Collaborated with product managers to define data quality checks and Tableau dashboards for executive reporting.
+
+Data Engineer | Harbor Retail Group | Aug 2018 - May 2021
+- Worked on batch processing jobs in Python and SQL to consolidate inventory data from 14 regional stores.
+- Assisted in designing PostgreSQL schemas and indexing strategies that cut query latency by 35%.
+- Developed reusable data validation tests with pytest and maintained CI checks in GitHub Actions.
+- Partnered with analysts to document metrics and improve trust in weekly sales reports.
+
+TECHNICAL SKILLS
+Languages: Python, SQL, Bash, JavaScript
+Data & Analytics: pandas, NumPy, scikit-learn, Apache Airflow, Tableau, Excel
+Backend & APIs: FastAPI, REST APIs, PostgreSQL, Redis
+Cloud & DevOps: AWS, S3, Docker, Git, GitHub Actions, pytest, Linux
+
+EDUCATION
+B.S. in Computer Science | University of Washington | 2014 - 2018
+
+PROJECTS
+Customer Churn Prediction | Personal Project
+- Implemented a scikit-learn classification model in Python to predict customer churn using public datasets.
+- Created a FastAPI endpoint serving model predictions and documented setup steps in GitHub.

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" role="img" aria-label="Scene 2: Live Scan — a cyan calibration laser sweeps across the paper resume">
+  <defs>
+    <radialGradient id="spot" cx="66%" cy="46%" r="56%">
+      <stop offset="0%" stop-color="#f5d9b0" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#c9a67c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07080c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="laserGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7ee3e0" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#7ee3e0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8f3e8"/>
+      <stop offset="60%" stop-color="#ede6d9"/>
+      <stop offset="100%" stop-color="#d7ccb8"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ee3e0" stop-opacity="0"/>
+      <stop offset="12%" stop-color="#7ee3e0" stop-opacity="0.95"/>
+      <stop offset="88%" stop-color="#7ee3e0" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7ee3e0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="beamVert" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ee3e0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#7ee3e0" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#7ee3e0" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-10" dy="32" stdDeviation="28" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+    <filter id="glow" x="-60%" y="-300%" width="220%" height="700%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#07080c"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <ellipse cx="1030" cy="440" rx="720" ry="540" fill="url(#spot)"/>
+
+  <!-- Card -->
+  <g transform="translate(1040 450) rotate(-3)" filter="url(#cardShadow)">
+    <path d="M-252 -352 L204 -352 Q232 -350 252 -304 L252 340 Q252 352 240 352 L-240 352 Q-252 352 -252 340 Z"
+          fill="url(#paper)" stroke="#fff8ea" stroke-opacity="0.5" stroke-width="1.5"/>
+    <path d="M204 -352 Q232 -350 252 -304 Q222 -318 196 -322 Q214 -336 204 -352 Z" fill="#fffaf0" opacity="0.5"/>
+    <rect x="-218" y="-308" width="2" height="616" fill="#a37b47" opacity="0.16"/>
+
+    <text x="-188" y="-278" fill="#20242d" font-family="Georgia, serif" font-size="46" font-weight="600">ALEX MORGAN</text>
+    <text x="-188" y="-244" fill="#a37b47" font-family="'Space Grotesk', Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3">SENIOR PRODUCT ENGINEER</text>
+    <text x="-188" y="-216" fill="#5a606c" font-family="'JetBrains Mono', monospace" font-size="11">alex.morgan@domain.com  ·  San Francisco, CA</text>
+    <rect x="-188" y="-198" width="410" height="1.5" fill="#20242d" opacity="0.16"/>
+
+    <text x="-188" y="-160" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="3">SUMMARY</text>
+    <g fill="#2a2f3a" opacity="0.5">
+      <rect x="-188" y="-132" width="396" height="8" rx="2"/>
+      <rect x="-188" y="-114" width="372" height="8" rx="2"/>
+      <rect x="-188" y="-96"  width="262" height="8" rx="2"/>
+    </g>
+
+    <text x="-188" y="-48" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="3">EXPERIENCE</text>
+    <text x="-188" y="-8" fill="#20242d" font-family="'Space Grotesk', Arial, sans-serif" font-size="16" font-weight="600">Northstar Systems</text>
+    <g fill="#a37b47">
+      <rect x="-188" y="18" width="5" height="5"/>
+      <rect x="-188" y="52" width="5" height="5"/>
+      <rect x="-188" y="86" width="5" height="5"/>
+    </g>
+    <g fill="#2a2f3a" opacity="0.55">
+      <rect x="-172" y="16" width="386" height="8" rx="2"/>
+      <rect x="-172" y="50" width="358" height="8" rx="2"/>
+      <rect x="-172" y="84" width="300" height="8" rx="2"/>
+    </g>
+
+    <text x="-188" y="142" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="3">SKILLS</text>
+    <g fill="#2a2f3a" opacity="0.5">
+      <rect x="-188" y="172" width="350" height="8" rx="2"/>
+      <rect x="-188" y="194" width="246" height="8" rx="2"/>
+    </g>
+    <text x="-188" y="248" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" letter-spacing="3">EDUCATION</text>
+    <g fill="#2a2f3a" opacity="0.5">
+      <rect x="-188" y="278" width="290" height="8" rx="2"/>
+    </g>
+
+    <!-- Scanned region above the laser: cyan highlight wash -->
+    <rect x="-252" y="-352" width="504" height="150" fill="#7ee3e0" opacity="0.055"/>
+    <!-- Calibrated laser -->
+    <ellipse cx="0" cy="-202" rx="330" ry="70" fill="url(#laserGlow)"/>
+    <rect x="-290" y="-252" width="580" height="100" fill="url(#beamVert)"/>
+    <rect x="-290" y="-204" width="580" height="4" fill="url(#beam)" filter="url(#glow)"/>
+    <rect x="-290" y="-203" width="580" height="2.5" fill="url(#beam)"/>
+    <!-- Focus ticks along the beam -->
+    <g stroke="#7ee3e0" stroke-opacity="0.8" stroke-width="1.5">
+      <path d="M-252 -216V-190 M252 -216V-190 M0 -220V-186" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Scan telemetry panel (minimal copy) -->
+  <g transform="translate(96 560)">
+    <rect width="420" height="238" rx="8" fill="#101319" fill-opacity="0.82" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="28" y="42" fill="#7ee3e0" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3">02 / LIVE SCAN</text>
+    <text x="392" y="42" text-anchor="end" fill="#eae4d8" font-family="'JetBrains Mono', monospace" font-size="14">62%</text>
+    <rect x="28" y="58" width="364" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.10"/>
+    <rect x="28" y="58" width="226" height="3" rx="1.5" fill="#7ee3e0"/>
+    <circle cx="254" cy="59.5" r="4" fill="#7ee3e0"/>
+    <g fill="#b8bdc8" font-family="'JetBrains Mono', monospace" font-size="11">
+      <text x="28" y="108">· header &amp; contact parsed</text>
+      <text x="28" y="144">· 3 experience blocks isolated</text>
+      <text x="28" y="180" opacity="0.45">· 18 skills indexed</text>
+    </g>
+    <line x1="28" y1="204" x2="392" y2="204" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="28" y="224" fill="#e7b879" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="2">CALIBRATED PASS · NO GUESSWORK</text>
+  </g>
+</svg>

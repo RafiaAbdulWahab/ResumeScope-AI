@@ -1,0 +1,19 @@
+{
+  "name": "resumescope-asset-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible copy + Draco compression pipeline for the ResumeScope AI resume-card GLB",
+  "scripts": {
+    "generate:original": "python generate_original_glb.py",
+    "compress": "node compress-glb.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "three": "^0.188.0"
+  }
+}

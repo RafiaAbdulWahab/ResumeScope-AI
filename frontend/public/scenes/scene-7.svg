@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="100%" role="img" aria-label="Scene 7: Begin — the finished resume card rotates under a warm spotlight beside an upload call to action">
+  <defs>
+    <radialGradient id="spot" cx="66%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#f5d9b0" stop-opacity="0.32"/>
+      <stop offset="42%" stop-color="#c9a67c" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#07080c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanEdge" cx="34%" cy="76%" r="44%">
+      <stop offset="0%" stop-color="#7ee3e0" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7ee3e0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf6ec"/>
+      <stop offset="55%" stop-color="#efe9dd"/>
+      <stop offset="100%" stop-color="#d9ceba"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ee3e0" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#e7b879" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#e7b879" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-14" dy="34" stdDeviation="30" flood-color="#000000" flood-opacity="0.76"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#07080c"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <ellipse cx="1040" cy="410" rx="780" ry="560" fill="url(#spot)"/>
+  <ellipse cx="1060" cy="750" rx="520" ry="200" fill="url(#cyanEdge)"/>
+
+  <!-- Rotation trajectory arcs -->
+  <g fill="none" stroke="url(#trail)" stroke-width="1.5">
+    <path d="M600 700 C 520 510, 690 260, 960 190"/>
+    <path d="M675 760 C 580 550, 740 320, 1020 240" opacity="0.65"/>
+    <path d="M750 810 C 660 600, 820 390, 1100 300" opacity="0.35"/>
+  </g>
+  <g fill="#e7b879" opacity="0.7">
+    <circle cx="960" cy="190" r="3"/>
+    <circle cx="690" cy="260" r="2"/>
+    <circle cx="600" cy="700" r="2"/>
+  </g>
+
+  <!-- Floor shadow -->
+  <ellipse cx="1020" cy="812" rx="300" ry="30" fill="#000000" opacity="0.7" filter="url(#soft)"/>
+
+  <!-- Final rotated document -->
+  <g transform="translate(1060 436) rotate(11)" filter="url(#cardShadow)">
+    <path d="M-244 -342 L198 -342 Q224 -340 244 -316 L244 330 Q244 342 232 342 L-232 342 Q-244 342 -244 330 Z"
+          fill="url(#paper)" stroke="#fff8ea" stroke-opacity="0.6" stroke-width="1.5"/>
+    <path d="M198 -342 Q224 -340 244 -316 Q216 -328 192 -330 Q208 -338 198 -342 Z" fill="#fffaf0" opacity="0.6"/>
+    <rect x="-212" y="-298" width="2" height="600" fill="#a37b47" opacity="0.18"/>
+
+    <text x="-182" y="-270" fill="#20242d" font-family="Georgia, serif" font-size="44" font-weight="600">ALEX MORGAN</text>
+    <text x="-182" y="-238" fill="#a37b47" font-family="'Space Grotesk', Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="3">SENIOR PRODUCT ENGINEER</text>
+    <rect x="-182" y="-218" width="392" height="1.5" fill="#20242d" opacity="0.16"/>
+
+    <text x="-182" y="-178" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3">SUMMARY</text>
+    <g fill="#2a2f3a" opacity="0.5">
+      <rect x="-182" y="-158" width="380" height="8" rx="2"/>
+      <rect x="-182" y="-140" width="350" height="8" rx="2"/>
+      <rect x="-182" y="-122" width="248" height="8" rx="2"/>
+    </g>
+
+    <text x="-182" y="-74" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3">EXPERIENCE</text>
+    <text x="-182" y="-40" fill="#20242d" font-family="'Space Grotesk', Arial, sans-serif" font-size="15" font-weight="600">Northstar Systems</text>
+    <rect x="112" y="-53" width="98" height="20" rx="10" fill="#7ee3e0" fill-opacity="0.22" stroke="#7ee3e0" stroke-opacity="0.55"/>
+    <text x="161" y="-39" text-anchor="middle" fill="#1d6f70" font-family="'JetBrains Mono', monospace" font-size="9">+3 KEYWORDS</text>
+    <g fill="#a37b47">
+      <rect x="-182" y="-14" width="5" height="5"/>
+      <rect x="-182" y="20" width="5" height="5"/>
+      <rect x="-182" y="54" width="5" height="5"/>
+    </g>
+    <g fill="#2a2f3a" opacity="0.58">
+      <rect x="-166" y="-16" width="372" height="8" rx="2"/>
+      <rect x="-166" y="18" width="344" height="8" rx="2"/>
+      <rect x="-166" y="52" width="288" height="8" rx="2"/>
+    </g>
+
+    <text x="-182" y="126" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3">SKILLS</text>
+    <g fill="#2a2f3a" opacity="0.5">
+      <rect x="-182" y="146" width="336" height="8" rx="2"/>
+      <rect x="-182" y="168" width="232" height="8" rx="2"/>
+    </g>
+    <text x="-182" y="224" fill="#a37b47" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="3">EDUCATION</text>
+    <g fill="#2a2f3a" opacity="0.5">
+      <rect x="-182" y="244" width="280" height="8" rx="2"/>
+    </g>
+  </g>
+
+  <!-- CTA pill -->
+  <g transform="translate(96 650)">
+    <rect x="0" y="0" width="382" height="72" rx="36" fill="#efe9dd"/>
+    <text x="34" y="44" fill="#07080c" font-family="'Space Grotesk', Arial, sans-serif" font-size="19" font-weight="600">Upload your resume</text>
+    <path d="M326 26H350V50 M350 26L326 50" fill="none" stroke="#07080c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="'JetBrains Mono', monospace">
+    <text x="96" y="104" fill="#e7b879" font-size="14" letter-spacing="5">07 / YOUR TURN</text>
+    <line x1="96" y1="124" x2="196" y2="124" stroke="#e7b879" stroke-opacity="0.45"/>
+    <text x="96" y="764" fill="#a7adb9" font-size="11" letter-spacing="2.5">PDF ONLY · UP TO 5 MB · EXPORT PDF OR DOCX</text>
+  </g>
+</svg>

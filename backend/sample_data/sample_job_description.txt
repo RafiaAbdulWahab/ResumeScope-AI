@@ -1,0 +1,17 @@
+Senior Data Engineer - Platform Team
+
+We are hiring a Senior Data Engineer to build scalable data pipelines and real-time analytics infrastructure. You will partner with product, analytics, and platform teams to deliver trustworthy datasets and APIs.
+
+Required Qualifications:
+- 5+ years of professional experience with Python and SQL in production environments.
+- Strong experience designing and operating data pipelines with Apache Airflow, dbt, and Apache Spark.
+- Hands-on experience with PostgreSQL, Snowflake, and cloud data warehouses on AWS.
+- Proficiency building REST APIs and microservices with FastAPI or similar frameworks.
+- Experience containerizing services with Docker and deploying on Kubernetes.
+- Solid understanding of CI/CD, Git, pytest, and infrastructure as code with Terraform.
+- Experience with data quality monitoring, A/B testing, and Machine Learning workflows.
+
+Preferred Qualifications:
+- Familiarity with Tableau, Excel, and stakeholder communication.
+- Experience with Kafka, Redis, and streaming architectures.
+- Track record of mentoring engineers and driving cross-functional collaboration.
