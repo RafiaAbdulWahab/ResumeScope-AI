@@ -1,6 +1,6 @@
 # ResumeScope AI
 
-An AI Resume Analyzer & Career Coach with a **cinematic, reversible scroll-scrub landing page** and a **grounded analysis studio**. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, GSAP ScrollTrigger, React Three Fiber / Drei, and a Python FastAPI backend.
+An AI Resume Analyzer & Career Coach with a **cinematic, reversible scroll-scrub landing page** and a **grounded analysis studio**. Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, GSAP ScrollTrigger, an HTML5 canvas frame sequence, and a Python FastAPI backend.
 
 The core promise: **every suggestion is anchored to the user's real resume experience**. No invented jobs, dates, metrics, or skills.
 
@@ -49,11 +49,11 @@ Next.js rewrites `/api/:path*` to `BACKEND_INTERNAL_URL` (default `http://localh
 ### 3. Tests
 
 ```bash
-cd backend && python -m pytest -q        # 25 tests: PDF parsing, scoring, grounding, SSE, exports, rate limit
+cd backend && python -m pytest -q        # 28 tests: PDF parsing, (cid:127) cleanup, section-aware rewrites, scoring, grounding, SSE, exports, rate limit
 cd frontend && npm run typecheck && npm run build
 ```
 
-`backend/tests/test_sample_resume.py` generates a real PDF from `backend/sample_data/sample_resume.txt`, posts it through `/api/analyze` and `/api/analyze/stream`, asserts grounded suggestions (no invented years, date ranges, companies, metrics, or skills), and verifies PDF + DOCX export.
+`backend/tests/test_sample_resume.py` generates a real PDF from `backend/sample_data/sample_resume.txt`, posts it through `/api/analyze` and `/api/analyze/stream`, asserts grounded suggestions (no invented years, date ranges, companies, metrics, or skills), and verifies PDF + DOCX export. `backend/tests/test_pdf_parser.py` covers `(cid:127)` PDF bullet-artifact sanitization end to end, and `backend/tests/test_ai_client.py` covers upgraded section-aware bullet rewrites (work/impact bullets only, no robotic suffixes).
 
 ### 4. Docker
 
@@ -70,21 +70,21 @@ Or build the images individually with `backend/Dockerfile` and `frontend/Dockerf
 ```mermaid
 flowchart LR
   subgraph Browser
-    L["Landing page<br/>GSAP ScrollTrigger + R3F/Drei"]
-    A["Analysis Studio<br/>Dropzone + JD + SSE reader"]
+    L["Landing Scene Scrub"]
+    A["Analysis Studio"]
   end
-  subgraph Next["Next.js server"]
-    RW["/api/:path* rewrite"]
+  subgraph Next["Next.js Proxy"]
+    RW["API Rewrite"]
   end
-  subgraph API["FastAPI backend"]
-    V["PDF validation<br/>pdfplumber"]
-    E["Section chunking<br/>+ embeddings"]
-    SC["Deterministic ATS<br/>scoring"]
-    RAG["RAG retrieval<br/>+ grounding guard"]
-    AI["Gemini / OpenAI<br/>structured JSON"]
-    MG["Merge + validate"]
-    SSE["SSE stream"]
-    EX["PDF / DOCX export"]
+  subgraph API["FastAPI Backend"]
+    V["PDF Validation"]
+    E["Section Chunking and Embeddings"]
+    SC["Deterministic ATS Scoring"]
+    RAG["RAG Retrieval and Grounding"]
+    AI["Gemini or OpenAI JSON"]
+    MG["Merge and Validate"]
+    SSE["SSE Stream"]
+    EX["PDF and DOCX Export"]
   end
 
   L --> A
@@ -101,32 +101,32 @@ flowchart LR
 
 ## Real-time flow
 
-### Cinematic landing page (7 reversible scenes)
+### Cinematic landing page (5 reversible scenes)
 
-A single pinned viewport holds a React Three Fiber canvas (`ResumeStage`) and seven DOM overlay layers (`SceneOverlays`). GSAP `ScrollTrigger` scrubs one timeline across `800svh`; every tween uses explicit `fromTo` values and `immediateRender: false`, so **scrolling back up reverses every scene deterministically**, even after jumping via the progress HUD.
+`LandingExperience.tsx` pins a full-viewport sticky stage over a `~500vh` scroll area and registers GSAP `ScrollTrigger` with `scrub: 0.6`. Scroll progress maps directly to a frame index and a scene index (`frontend/src/lib/landing.ts`), so **scrolling back up reverses every scene and frame deterministically**. Shared scene data, boundaries (`0.18`, `0.48`, `0.72`, `0.88`), and easing helpers live in `frontend/src/lib/landing.ts`.
 
-The timeline writes into a plain `ScrollState` ref rather than React state per frame. `useFrame` inside the 3D scene reads that ref to drive the paper card's slide-in reveal, scanning laser, camera zoom, and final rotation with zero React re-renders. Timeline `onUpdate` syncs the ATS score ring and scan readouts; HUD scene changes only update React state when the integer scene index changes.
+- **`FrameCanvas.tsx`** preloads all 96 JPEG frames (`public/frames/frame_0001.jpg`–`frame_0096.jpg`) sequentially and draws the current frame on a full-viewport 2D canvas with object-cover aspect math, `devicePixelRatio` scaling, and resize handling. A small top indicator shows preload progress until all 96 frames are ready.
+- **`SceneOverlays.tsx`** renders the five DOM story layers keyed to scroll progress, keeping copy anchored to the sides/bottom so the central frame stays unobstructed.
+- **`ProgressHUD.tsx`** (with `TopNav.tsx`) displays the persistent navbar and the `01`–`05` scene indicator plus a thin progress bar.
 
-| Scene | Visual |
-| --- | --- |
-| 1 | 3D resume card floating under a warm spotlight |
-| 2 | Dramatic slide-in reveal + cyan scanning laser and extraction telemetry |
-| 3 | Camera zoom into macro resume bullets with outcome highlight |
-| 4 | ATS score ring counting up smoothly (with subscore bars) |
-| 5 | Keyword gap chips: what the JD asks for vs. what is missing |
-| 6 | AI suggestion appearing word by word with evidence line |
-| 7 | Final document rotation + upload CTA |
+| Scene | Label | Visual |
+| --- | --- | --- |
+| 1 | Signal | Hero headline "Every resume has a signal." with a scroll cue |
+| 2 | Live Scan | "Read line by line. Zero guesswork." with a parsing and RAG indexing pill |
+| 3 | Neural Network | ATS score ring counting from 62 to 94 plus keyword coverage badges |
+| 4 | Rewrite | Weak bullet fading into a grounded, metric-led rewrite |
+| 5 | Begin | Final "Make every line count." headline and `/analyze` upload CTA |
 
-Art direction: obsidian `#07080c`, soft radial spotlight, vignette, animated film grain, hairline typography, and minimal copy anchored to the side/bottom so it never covers the document.
+Art direction: obsidian `#060608`, soft radial spotlight, subtle vignette, animated film grain, amber-to-cyan accents, hairline typography, and minimal copy.
 
-**Accessibility & fallbacks:** `prefers-reduced-motion: reduce` disables ScrollTrigger scrubbing and unmounts the 3D canvas entirely, rendering seven static SVG scenes (`public/scenes/scene-1.svg` … `scene-7.svg`) with the same content and a sticky jump HUD. The 3D model has a Suspense/loading skeleton (`useProgress`), a React error boundary with a static document fallback, and local Draco decoders so no CDN is required.
+**Accessibility & fallbacks:** when `prefers-reduced-motion: reduce` is set, `LandingExperience.tsx` skips ScrollTrigger entirely and renders `ReducedMotionScenes.tsx`: the static `public/frames/frame_0048.jpg` as a full-viewport image plus the same five scenes' copy stacked as normal scrollable sections and the `/analyze` CTA.
 
 ### Live analysis streaming
 
 `POST /api/analyze/stream` emits Server-Sent Events over `multipart/form-data`:
 
-1. `status` — pipeline stage (`parsing`, `embedding`, `scoring`, `generating`, `streaming`)
-2. `result` — structured JSON with `ats_score`, `subscores`, `keyword_gaps`, `matched_keywords`, `improved_resume`, `engine`
+1. `status` — pipeline stage (`validating`, `grounding` from the API; the UI maps these onto its `parsing`, `embedding`, `scoring`, `generating`, and `streaming` progress phases)
+2. `result` — structured JSON with `ats_score`, `subscores`, `keyword_gaps`, `matched_keywords`, `suggestions`, `improved_resume`, `engine`
 3. `suggestion` — one event **per word** (`index`, `id`, `token`, `section`, `original`, `rewritten`, `first`) so the UI types each grounded rewrite as it arrives
 4. `done` / `error` — completion or actionable error
 
@@ -146,9 +146,9 @@ The frontend reads the stream with `fetch` + `ReadableStream` (necessary because
 
 ---
 
-## 3D asset pipeline (copy → compress → use)
+## Legacy 3D asset pipeline (assets retained, unused by the current landing)
 
-The source GLB is **never modified**:
+The landing page now uses the 96-frame JPEG canvas sequence above. The earlier GLB/Draco assets and compression script remain in the repo and are documented here for reference; the source GLB is **never modified**:
 
 - Original master: `frontend/assets/original/resume-card.glb` (SHA-256 recorded in `frontend/assets/original/SHA256SUMS.txt`).
 - `frontend/scripts/compress-glb.mjs` verifies the original hash, copies the file to `frontend/.cache/resume-card-copy.glb`, runs `@gltf-transform/cli draco` **only on the copy**, and writes `frontend/public/models/resume-card.glb` (83,336 B → 16,440 B, **80.3% smaller**), plus offline Draco decoders in `frontend/public/draco/`. It re-verifies the original hash afterwards.
@@ -160,7 +160,7 @@ The source GLB is **never modified**:
 
 | Method | Path | Description |
 | --- | --- | --- |
-| `GET` | `/api/health` | Service status and active AI engine |
+| `GET` | `/api/health` (alias: `/health`) | Service status and active AI engine |
 | `POST` | `/api/analyze` | `multipart/form-data` (`file`, `job_description`) → full `AnalysisResult` JSON |
 | `POST` | `/api/analyze/stream` | Same input → SSE events `status`, `result`, `suggestion`, `done`, `error` |
 | `POST` | `/api/export` | `{"content", "format": "pdf" \| "docx", "filename"}` → binary download |
